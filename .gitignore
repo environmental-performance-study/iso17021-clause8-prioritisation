@@ -1,0 +1,12 @@
+*.csv
+!rules.csv
+!cpt.csv
+*.xlsx
+*.npz
+*.docx
+*.pdf
+results/
+private_input/
+__pycache__/
+*.pyc
+.env
