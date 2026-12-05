@@ -1,0 +1,147 @@
+{
+  "model_id": "clause8_design_reanalysis_v1",
+  "status": "Prospectively specified transparent design; not fitted, expert-elicited or outcome-calibrated",
+  "state_anchors": [
+    0,
+    0.5,
+    1
+  ],
+  "normalization": {
+    "gap": "Gap/100",
+    "impact": "(Impact-3)/2",
+    "uncertainty": "Uncertainty"
+  },
+  "input_memberships": {
+    "Low": [
+      0,
+      0,
+      0.5
+    ],
+    "Medium": [
+      0,
+      0.5,
+      1
+    ],
+    "High": [
+      0.5,
+      1,
+      1
+    ]
+  },
+  "cpt_formula": {
+    "intercept": 0.1,
+    "gap": 0.6,
+    "impact": 0.2,
+    "uncertainty": 0.08,
+    "gap_impact": 0.0
+  },
+  "bn_structure": [
+    [
+      "Gap",
+      "Risk"
+    ],
+    [
+      "Impact",
+      "Risk"
+    ],
+    [
+      "Uncertainty",
+      "Risk"
+    ]
+  ],
+  "root_priors": [
+    [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ]
+  ],
+  "evidence_interpretation": "Membership degrees act as virtual-evidence likelihoods; posterior state probabilities follow Bayes updating under the stated independent uniform priors",
+  "fis_consequent_upper_bounds": [
+    0.25,
+    0.4,
+    0.6,
+    0.88,
+    1.0
+  ],
+  "fis_output_triangles": {
+    "Low": [
+      0,
+      10,
+      20
+    ],
+    "Moderate": [
+      20,
+      30,
+      40
+    ],
+    "Elevated": [
+      40,
+      50,
+      60
+    ],
+    "High": [
+      60,
+      70,
+      80
+    ],
+    "Very_high": [
+      80,
+      90,
+      100
+    ]
+  },
+  "fis_operators": {
+    "conjunction": "minimum",
+    "implication": "minimum clipping",
+    "aggregation": "maximum",
+    "defuzzification": "analytic exact centroid",
+    "rule_weights": 1.0
+  },
+  "consensus": {
+    "method_ranks": "average ranks descending score; values rounded to10decimals solely to suppress floating noise",
+    "combination": "arithmetic mean of three method ranks",
+    "reported_rank": "competition/minimum rank of mean ranks, lower is higherpriority",
+    "top5": "guaranteed if maximum rank<=5; possible if minimum rank<=5; boundaryties never broken by ID"
+  },
+  "sensitivity": {
+    "relative_range": [
+      -0.1,
+      0.1
+    ],
+    "one_at_a_time": "each item, each of impact and uncertainty, each endpoint",
+    "joint_random_runs": 2000,
+    "seed": 20261204,
+    "joint_distribution": "independent Uniform(.90,1.10) multipliers for every item and both inputs",
+    "clipping": {
+      "impact": [
+        3,
+        5
+      ],
+      "uncertainty": [
+        0,
+        1
+      ]
+    },
+    "fixed": "checklist scores, gaps, model parameters and consensus method",
+    "global_corners": "all four common impact/uncertainty endpoint combinations, secondary stress check only"
+  },
+  "bn_structural_alternative": {
+    "intercept": 0.1,
+    "gap": 0.5,
+    "impact": 0.18,
+    "uncertainty": 0.08,
+    "gap_impact": 0.12,
+    "scope": "baseline inputs only; primary fuzzy rules unchanged"
+  }
+}
